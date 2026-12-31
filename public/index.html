@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#0b0c09">
+	<title>Vídeos | Gravador</title>
+	<link rel="manifest" href="/manifest.webmanifest">
+	<link rel="icon" type="image/png" href="/icon.png">
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo" id="skip">Pular para o conteúdo</a>
+
+<!-- Telas inteiras: sem acesso e sessão expirada -->
+<section id="gate" class="gate" hidden>
+	<div class="gate-text">
+		<a class="brand" href="/landing"><span class="logo" role="img" aria-label="Studio Vizion"></span><span class="product">Gravador</span></a>
+		<div class="gate-body">
+			<h1 id="gateTitle" tabindex="-1"></h1>
+			<p id="gateText"></p>
+			<div class="row"><a class="button primary" id="gateAction" href="/auth/login" hidden></a><a class="button" href="/auth/logout" id="gateOut">Sair</a></div>
+		</div>
+	</div>
+	<div class="gate-eye" aria-hidden="true">
+		<svg viewBox="108 -1 51.500 36"><path class="white" d="M156.146 9.182C154.300 6.100 151.348 3.805 148.210 2.283 145.076.761 141.640 0 137.917 0h-8.536c-3.578 0-6.962.761-10.133 2.297-3.190 1.540-5.723 3.612-7.618 6.208-1.890 2.580-2.836 5.420-2.836 8.471 0 3.052.946 5.910 2.836 8.490 1.895 2.611 4.428 4.686 7.581 6.222 3.152 1.540 6.555 2.316 10.166 2.316h8.536c3.720 0 7.156-.78 10.293-2.316 3.134-1.540 5.634-3.612 7.477-6.222 1.840-2.560 2.761-5.420 2.761-8.486 0-2.782-.761-5.377-2.302-7.795z"/><ellipse class="black" cx="133.400" cy="17.200" rx="9.080" ry="12.060"/></svg>
+	</div>
+</section>
+
+<div id="app" class="layout">
+	<header class="sidebar">
+		<a class="brand" href="#/"><span class="logo" role="img" aria-label="Studio Vizion"></span><span class="product">Gravador</span></a>
+		<nav class="main-nav" aria-label="Principal">
+			<a class="button primary rec-link" href="#/gravar" data-nav="gravar"><span data-icon="record"></span><span id="navRec">Gravar</span></a>
+			<a href="#/" data-nav="videos"><span data-icon="videos"></span>Vídeos</a>
+			<a href="#/ajustes" data-nav="ajustes"><span data-icon="gear"></span>Ajustes</a>
+			<a href="#/pessoas" data-nav="pessoas" id="navPeople" hidden><span data-icon="users"></span>Pessoas<span class="count" id="waitingCount" hidden></span></a>
+		</nav>
+		<nav class="folders" aria-labelledby="foldersTitle">
+			<div class="folders-head"><h2 id="foldersTitle">Pastas</h2><button type="button" class="round" data-new-folder aria-label="Nova pasta" title="Nova pasta"><span data-icon="plus"></span></button></div>
+			<ul id="folders"></ul>
+		</nav>
+		<div class="sidebar-foot">
+			<a href="#/ajustes/app"><span data-icon="laptop"></span>Conectar app</a>
+			<div class="who"><span id="who"></span><a href="/auth/logout">Sair</a></div>
+		</div>
+	</header>
+
+	<main class="content" id="conteudo" tabindex="-1">
+		<!-- Vídeos e Pasta -->
+		<section id="s-videos" class="screen">
+			<div class="folder-strip"><ul id="folderStrip" aria-label="Pastas"></ul></div>
+			<div class="head">
+				<div class="head-title" id="libraryHead">
+					<h1 id="heading" tabindex="-1">Vídeos</h1>
+					<div class="row" id="folderActions" hidden>
+						<button type="button" class="round" id="renameFolder" aria-label="Renomear pasta" title="Renomear pasta"><span data-icon="edit"></span></button>
+						<button type="button" class="round" id="deleteFolder" aria-label="Excluir pasta" title="Excluir pasta"><span data-icon="trash"></span></button>
+					</div>
+				</div>
+				<div class="tools" id="tools">
+					<label class="search"><span data-icon="search"></span><input type="search" id="search" placeholder="Buscar" aria-label="Buscar pelo título" aria-keyshortcuts="/" autocomplete="off"></label>
+					<select id="sort" aria-label="Ordenar">
+						<option value="new">Mais novos</option>
+						<option value="old">Mais antigos</option>
+						<option value="views">Mais vistos</option>
+						<option value="title">Título</option>
+					</select>
+				</div>
+			</div>
+			<div id="folderAsk"></div>
+			<div class="notice" id="driveNotice" hidden><p>O seu Google Drive não está conectado. Sem ele não dá para gravar nem assistir.</p><a class="button" href="/auth/login?drive=1" data-drive>Conectar meu Drive</a></div>
+			<p class="sr" id="count" role="status"></p>
+			<ul class="grid" id="videos" aria-label="Vídeos" aria-busy="true"><li class="card ghost latest" aria-hidden="true"><span class="thumb"></span><div class="info"><div><i></i><i></i></div></div></li><li class="card ghost" aria-hidden="true"><span class="thumb"></span><div class="info"><div><i></i><i></i></div></div></li><li class="card ghost" aria-hidden="true"><span class="thumb"></span><div class="info"><div><i></i><i></i></div></div></li><li class="card ghost" aria-hidden="true"><span class="thumb"></span><div class="info"><div><i></i><i></i></div></div></li><li class="card ghost" aria-hidden="true"><span class="thumb"></span><div class="info"><div><i></i><i></i></div></div></li></ul>
+			<div class="empty" id="empty" hidden></div>
+		</section>
+
+		<!-- Gravar -->
+		<section id="s-gravar" class="screen" hidden>
+			<h1 id="recTitle" tabindex="-1">Gravar a tela</h1>
+			<div id="recNoDrive" class="empty" hidden>
+				<p>As gravações vão para o seu Google Drive. Conecte o Drive e volte para gravar.</p>
+				<a class="button primary" href="/auth/login?drive=1" data-drive>Conectar meu Drive</a>
+			</div>
+
+			<div id="recPrep" class="prep" hidden>
+				<div class="booth" id="booth">
+					<div class="eye">
+						<svg viewBox="108.794 0 49.654 34" aria-hidden="true"><path class="white" d="M156.146 9.182C154.300 6.100 151.348 3.805 148.210 2.283 145.076.761 141.640 0 137.917 0h-8.536c-3.578 0-6.962.761-10.133 2.297-3.190 1.540-5.723 3.612-7.618 6.208-1.890 2.580-2.836 5.420-2.836 8.471 0 3.052.946 5.910 2.836 8.490 1.895 2.611 4.428 4.686 7.581 6.222 3.152 1.540 6.555 2.316 10.166 2.316h8.536c3.720 0 7.156-.78 10.293-2.316 3.134-1.540 5.634-3.612 7.477-6.222 1.840-2.560 2.761-5.420 2.761-8.486 0-2.782-.761-5.377-2.302-7.795z"/></svg>
+						<span class="halo"></span>
+						<span class="pupil"><video id="cameraView" muted playsinline hidden aria-label="Prévia da câmera"></video></span>
+					</div>
+					<p class="drop-hint">Solte o vídeo aqui</p>
+				</div>
+				<div class="controls">
+					<div id="canRecord">
+						<div class="control">
+							<label class="switch"><input type="checkbox" id="mic" role="switch"><span>Microfone</span></label>
+							<div class="control-body" id="micBody">
+								<select id="micDevice" aria-label="Qual microfone" hidden></select>
+								<div class="meter" id="meter" aria-hidden="true"></div>
+								<p id="micText"></p>
+								<button type="button" class="small" id="micAllow" hidden>Testar o microfone</button>
+							</div>
+						</div>
+						<div class="control">
+							<label class="switch"><input type="checkbox" id="camera" role="switch"><span>Câmera</span></label>
+							<div class="control-body" id="cameraBody" hidden>
+								<select id="cameraDevice" aria-label="Qual câmera" hidden></select>
+								<p>Ela flutua sobre a tela. Para sair no vídeo, compartilhe a <strong>tela inteira</strong>.</p>
+								<button type="button" class="small" id="float">Soltar a câmera na tela</button>
+							</div>
+						</div>
+						<button id="start" type="button" class="primary big"><span data-icon="record"></span>Gravar a tela</button>
+					</div>
+					<p id="cannotRecord" hidden>Este navegador não grava a tela. Para gravar, abra o Gravador em um computador.</p>
+					<p class="error" id="recError" role="alert" hidden></p>
+					<div class="control file">
+						<p>Já tem o vídeo? Envie um arquivo MP4 ou WebM.</p>
+						<button type="button" id="pick">Escolher arquivo</button>
+						<input type="file" id="file" accept="video/mp4,video/webm" hidden>
+					</div>
+				</div>
+			</div>
+
+			<div id="recLive" class="live" hidden>
+				<p class="live-state"><span class="dot"></span>Gravando</p>
+				<div class="big-number" id="timer" role="timer">0:00</div>
+				<div class="live-foot">
+					<p>A gravação fica só nesta aba até você enviar. Não feche nem recarregue.</p>
+					<button id="stop" type="button" class="ink big">Parar</button>
+				</div>
+			</div>
+
+			<form id="recReview" class="review" hidden>
+				<video id="preview" controls playsinline preload="auto"></video>
+				<div class="review-side">
+					<label for="title">Título</label>
+					<input type="text" id="title" maxlength="120" autocomplete="off">
+					<p id="titleHint" hidden>Se você deixar assim, o título sai do que foi falado.</p>
+					<p class="error" id="sendError" role="alert" hidden></p>
+					<button class="primary big" id="send">Enviar e copiar o link</button>
+					<div class="row" id="reviewMore"><a class="button" id="download">Baixar cópia</a><button type="button" class="danger" id="discard">Descartar</button></div>
+				</div>
+			</form>
+
+			<div id="recSend" class="sending-screen" hidden>
+				<div class="eye filling" id="sendEye">
+					<svg viewBox="108.794 0 49.654 34" aria-hidden="true"><path class="white" d="M156.146 9.182C154.300 6.100 151.348 3.805 148.210 2.283 145.076.761 141.640 0 137.917 0h-8.536c-3.578 0-6.962.761-10.133 2.297-3.190 1.540-5.723 3.612-7.618 6.208-1.890 2.580-2.836 5.420-2.836 8.471 0 3.052.946 5.910 2.836 8.490 1.895 2.611 4.428 4.686 7.581 6.222 3.152 1.540 6.555 2.316 10.166 2.316h8.536c3.720 0 7.156-.78 10.293-2.316 3.134-1.540 5.634-3.612 7.477-6.222 1.840-2.560 2.761-5.420 2.761-8.486 0-2.782-.761-5.377-2.302-7.795z"/></svg>
+					<span class="pupil"><i id="sendFill"></i></span>
+				</div>
+				<div class="sending-text">
+					<div class="big-number" id="sendPercent" aria-hidden="true">0%</div>
+					<progress class="sr" id="progress" max="100" value="0" aria-label="Envio para o Drive"></progress>
+					<p id="sendText" role="status"></p>
+					<button type="button" id="cancelSend">Cancelar envio</button>
+				</div>
+			</div>
+
+			<div id="recDone" class="done" hidden>
+				<a class="done-link" id="doneLink"></a>
+				<p id="doneText" role="status"></p>
+				<div class="row"><button type="button" class="ink big" id="doneCopy">Copiar link</button><a class="button big" id="doneOpen">Abrir o vídeo</a><button type="button" class="big" id="again">Gravar outro</button></div>
+			</div>
+		</section>
+
+		<!-- Pessoas (só o dono) -->
+		<section id="s-pessoas" class="screen" hidden>
+			<h1 tabindex="-1">Pessoas</h1>
+			<p class="lead">Cada pessoa usa o próprio Drive e a própria chave de transcrição. Você não vê os vídeos dela.</p>
+			<div class="setting-line">
+				<label class="switch"><input type="checkbox" id="signup" role="switch"><span>Entrada livre</span></label>
+				<p id="signupText"></p>
+			</div>
+			<div id="peopleList" aria-live="off"></div>
+		</section>
+
+		<!-- Ajustes -->
+		<section id="s-ajustes" class="screen" hidden>
+			<h1 tabindex="-1">Ajustes</h1>
+			<section class="setting" id="a-drive" aria-labelledby="a-drive-t">
+				<h2 id="a-drive-t" tabindex="-1">Google Drive</h2>
+				<div>
+					<p id="driveText"></p>
+					<a class="button" id="driveButton" href="/auth/login?drive=1" data-drive></a>
+				</div>
+			</section>
+			<section class="setting" id="a-transcricao" aria-labelledby="a-transcricao-t">
+				<h2 id="a-transcricao-t" tabindex="-1">Transcrição</h2>
+				<div>
+					<p id="keyText"></p>
+					<form id="keyForm" novalidate>
+						<label for="key" id="keyLabel">Chave da Groq</label>
+						<div class="row"><input type="password" id="key" placeholder="gsk_…" autocomplete="off" spellcheck="false" aria-describedby="keyError keyHelp"><button type="submit" id="saveKey">Salvar chave</button></div>
+						<p class="error" id="keyError" role="alert" hidden></p>
+						<p class="fine" id="keyHelp">Crie a sua em <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>. O áudio das gravações vai para a Groq, que devolve o texto.</p>
+					</form>
+					<div><button type="button" id="removeKey" class="danger" hidden>Remover chave</button></div>
+				</div>
+			</section>
+			<section class="setting" id="a-app" aria-labelledby="a-app-t">
+				<h2 id="a-app-t" tabindex="-1">App do computador</h2>
+				<div>
+					<p>O app grava com atalho de teclado e envia o vídeo enquanto você ainda está gravando.</p>
+					<ol class="steps">
+						<li><span>Instale o app.</span><a class="button" href="/download">Baixar o app</a></li>
+						<li><span>Ligue o app à sua conta.</span><button id="connect" type="button">Conectar app</button></li>
+					</ol>
+					<p class="reply" id="connectText" role="status"></p>
+					<div><button id="revoke" type="button" class="quiet">Desconectar todos os apps</button></div>
+				</div>
+			</section>
+			<section class="setting" id="a-conta" aria-labelledby="a-conta-t">
+				<h2 id="a-conta-t" tabindex="-1">Conta</h2>
+				<div>
+					<p>Você entrou como <strong id="accountEmail"></strong>.</p>
+					<div class="row"><a class="button" href="/auth/logout">Sair</a><a class="button danger" id="leaveLink" href="#/ajustes/excluir-conta" hidden>Excluir conta</a></div>
+				</div>
+			</section>
+		</section>
+
+		<!-- Excluir conta -->
+		<section id="s-excluir" class="screen narrow" hidden>
+			<a class="back" href="#/ajustes/conta"><span data-icon="back"></span>Ajustes</a>
+			<h1 tabindex="-1">Excluir a sua conta</h1>
+			<ul class="plain">
+				<li>Os links de todos os seus vídeos param de funcionar.</li>
+				<li>Transcrições, pastas, visualizações e a chave da Groq são apagadas.</li>
+				<li>Os arquivos continuam no seu Google Drive.</li>
+			</ul>
+			<form id="leaveForm">
+				<label for="leaveEmail">Isso não pode ser desfeito. Para confirmar, digite <strong id="leaveWhat"></strong></label>
+				<input type="text" id="leaveEmail" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false">
+				<p class="error" id="leaveError" role="alert" hidden></p>
+				<div class="row"><button type="submit" class="destroy big" id="leave" disabled>Excluir minha conta</button><a class="button big" href="#/ajustes/conta">Cancelar</a></div>
+			</form>
+		</section>
+
+		<!-- Começar -->
+		<section id="s-comecar" class="screen" hidden>
+			<h1 id="startTitle" tabindex="-1"></h1>
+			<p class="error" id="startError" role="alert" hidden></p>
+			<ol class="start">
+				<li class="ok"><b aria-hidden="true">1</b><div><h2>Entrar com o Google</h2><p id="startEmail"></p></div><span class="tick"><span data-icon="check"></span>Feito</span></li>
+				<li id="startDrive"><b aria-hidden="true">2</b><div><h2>Conectar o Google Drive</h2><p>Os vídeos ficam no seu Drive, na pasta Gravador. O app só enxerga os arquivos que ele mesmo cria.</p></div><a class="button primary big" href="/auth/login?drive=1" data-drive>Conectar meu Drive</a><span class="tick"><span data-icon="check"></span>Feito</span></li>
+				<li id="startRecord"><b aria-hidden="true">3</b><div><h2>Gravar o primeiro vídeo</h2><p id="startNote"></p></div><div class="row"><a class="button big" href="#/gravar" id="startGo">Gravar pelo navegador</a><a class="button big" href="/download">Baixar o app</a></div></li>
+			</ol>
+		</section>
+
+		<!-- Não carregou -->
+		<section id="s-erro" class="screen narrow" hidden>
+			<h1 tabindex="-1">Não consegui carregar</h1>
+			<p class="lead" id="loadError"></p>
+			<div><button type="button" class="primary big" id="retry">Tentar de novo</button></div>
+		</section>
+	</main>
+</div>
+
+<!-- Aparece nas outras telas enquanto há uma gravação em curso -->
+<div class="job" id="job" role="region" aria-label="Gravação em andamento" hidden><span class="dot"></span><a href="#/gravar" id="jobText"></a><button type="button" class="ink small" id="jobStop">Parar</button></div>
+<p class="toast" id="toast" role="status"></p>
+<noscript><p class="gate-body">O Gravador precisa do JavaScript ligado.</p></noscript>
+<script src="/icons.js"></script>
+<script src="/transcribe.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

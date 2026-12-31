@@ -1,0 +1,20 @@
+# Configuração de cada instalação: copie de wrangler.example.jsonc
+wrangler.jsonc
+
+# Segredos
+.env*
+.dev.vars*
+*.pem
+*.p12
+*.key
+
+# Anotações internas
+docs/*.md
+
+# Gerados
+mac/.build/
+mac/dist/
+.wrangler/
+public/_release/
+node_modules/
+.DS_Store

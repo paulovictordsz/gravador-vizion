@@ -1,0 +1,28 @@
+/* Marca do Studio Vizion: preto, branco e lima, como no site. */
+:root {
+	color-scheme: dark;
+	--bg: #0b0c09; --surface: #161914; --raised: #20241d; --line: #2b2f28; --edge: #6b7265;
+	--text: #f5f5f5; --muted: #a9aea5; --lime: #d6ff91; --ink: #0b0c09; --red: #ff6b5e;
+	--font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--bg); color: var(--text); font: 400 14px/1.4 var(--font); -webkit-font-smoothing: antialiased; user-select: none; cursor: default; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+button, select { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.round { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--raised); transition: background-color .12s, color .12s; }
+.round:hover { background: #2e332a; }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 16px; border-radius: 999px; background: var(--raised); font-weight: 700; white-space: nowrap; transition: background-color .12s; }
+.pill:hover { background: #2e332a; }
+.pill.lime { background: var(--lime); color: var(--ink); }
+.pill.lime:hover { background: #e6ffba; }
+.pill.red { background: var(--red); color: var(--ink); }
+.pill.red:hover { background: #ff897e; }
+button:active { opacity: .82; }
+button:disabled { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

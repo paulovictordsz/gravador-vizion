@@ -1,0 +1,14 @@
+body { padding: 10px; }
+#preview { display: block; width: 100%; height: 170px; border-radius: 12px; overflow: hidden; position: relative; background: var(--surface); }
+#preview img { width: 100%; height: 100%; object-fit: cover; }
+#preview::after { content: ""; position: absolute; inset: 0; background: #0b0c0973; }
+#copy { position: absolute; top: 95px; left: 50%; transform: translate(-50%, -50%); min-height: 44px; padding: 0 20px; font-size: 15px; }
+#close { position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; background: #0b0c09cc; }
+#close .icon { width: 16px; height: 16px; }
+#bar { appearance: none; display: block; width: calc(100% - 8px); height: 4px; margin: 10px 4px 8px; border: 0; }
+#bar::-webkit-progress-bar { background: var(--raised); border-radius: 9px; }
+#bar::-webkit-progress-value { background: var(--lime); border-radius: 9px; transition: inline-size .3s; }
+#status { padding: 0 4px; font-size: 13px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.quiet #bar { display: none; }
+.quiet #status { margin-top: 12px; font-weight: 700; }
+.failed #status { font-weight: 400; margin-top: 8px; }

@@ -1,0 +1,22 @@
+{
+  "name": "gravador",
+  "productName": "Gravador",
+  "version": "1.0.3",
+  "description": "Grave a tela e envie o link na hora.",
+  "author": "Studio Vizion",
+  "private": true,
+  "main": "app/main.js",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "@mediabunny/aac-encoder": "1.66.8",
+    "mediabunny": "1.66.8"
+  },
+  "scripts": {
+    "vendor": "node build/vendor.mjs",
+    "start": "electron .",
+    "test": "node --test --test-timeout=20000 test/unit.test.mjs test/sound.test.mjs",
+    "e2e": "node test/e2e.mjs",
+    "dist": "node build/vendor.mjs && electron-builder --win nsis --x64 --publish never"
+  }
+}

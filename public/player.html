@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Vídeo</title>
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Gravador">
+	<meta property="og:locale" content="pt_BR">
+	<meta property="og:title" content="Vídeo no Gravador">
+	<meta property="og:description" content="Clique para assistir.">
+	<meta property="og:image" content="https://capture.studiovizion.com/compartilhar.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Grave a sua tela e envie o link na hora. De graça! Abaixo, a Terra vista do espaço.">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" type="image/png" href="/icon.png">
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+	<a class="brand" href="/"><span class="logo" role="img" aria-label="Studio Vizion"></span><span class="product">Gravador</span></a>
+	<button type="button" id="share" class="primary"><span data-icon="link"></span>Copiar link</button>
+</header>
+<main class="watch">
+	<div>
+		<h1 id="title">Carregando…</h1>
+		<input id="titleInput" class="title-input" maxlength="120" aria-label="Título do vídeo" hidden>
+		<div class="meta"><small id="date"></small><small id="views"></small><button type="button" id="cc" class="cc" aria-pressed="false" hidden>Legendas</button></div>
+		<div id="uploading" class="sending" hidden>
+			<svg viewBox="0 0 240 150" aria-hidden="true">
+				<circle class="ring" cx="120" cy="82" r="52"/>
+				<circle class="ring late" cx="120" cy="82" r="52"/>
+				<path class="cloud" d="M82 112c-17 0-30-12-30-27 0-14 11-25 25-27 4-19 21-33 42-33 22 0 40 15 43 36 15 1 26 12 26 25 0 15-13 26-29 26z"/>
+				<g class="arrow"><path d="M120 98V62"/><path d="M106 75l14-14 14 14"/></g>
+				<g class="bit one"><rect x="34" y="112" width="30" height="21" rx="5"/><path d="M46 117v11l9-5.500z"/></g>
+				<g class="bit two"><rect x="180" y="108" width="30" height="21" rx="5"/><path d="M192 113v11l9-5.500z"/></g>
+				<circle class="bit three" cx="96" cy="136" r="4"/>
+				<circle class="bit two" cx="148" cy="140" r="3"/>
+			</svg>
+			<strong id="uploadTitle">Subindo o seu vídeo</strong>
+			<progress id="upload" max="100" aria-label="Progresso do envio"></progress>
+			<p id="uploadText" role="status"></p>
+		</div>
+		<div id="content" hidden>
+			<div class="stage">
+				<video id="video" controls playsinline preload="metadata"></video>
+				<div class="overlay" id="overlay">
+					<button type="button" class="play" id="play" aria-label="Reproduzir"><span data-icon="play"></span></button>
+					<div class="speed">
+						<select id="speed" aria-label="Velocidade">
+							<option value="0.8">0,8×</option>
+							<option value="1">1×</option>
+							<option value="1.2">1,2×</option>
+							<option value="1.5">1,5×</option>
+							<option value="1.75" selected>1,75×</option>
+							<option value="2">2×</option>
+						</select>
+						<div id="saving"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<aside class="panel" id="panel" hidden>
+		<section id="transcriptBox">
+			<h2><span data-icon="text"></span>Transcrição</h2>
+			<button type="button" id="transcribe" hidden>Gerar transcrição</button>
+			<small id="progressText" role="status"></small>
+			<ol class="transcript" id="transcript"></ol>
+		</section>
+		<section id="details" class="stack">
+			<h2>Detalhes</h2>
+			<button type="button" id="suggest">Sugerir título pela fala</button>
+			<a class="button" id="download"><span data-icon="download"></span>Baixar vídeo</a>
+			<button type="button" id="remove" class="danger"><span data-icon="trash"></span>Excluir vídeo</button>
+			<div class="ask" id="removeAsk" role="group" aria-label="Excluir este vídeo?" hidden>
+				<p>Excluir este vídeo? O link, a transcrição e as visualizações somem de vez. O arquivo fica 30 dias na lixeira do Drive.</p>
+				<div class="row"><button type="button" class="destroy" id="removeYes">Excluir vídeo</button><button type="button" id="removeNo">Cancelar</button></div>
+			</div>
+		</section>
+	</aside>
+</main>
+<p class="toast" id="toast" role="status"></p>
+<script src="/icons.js"></script>
+<script src="/transcribe.js"></script>
+<script src="/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Controles da gravação</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="controls.css"></head>
+<body>
+<div id="bar">
+	<button class="pill red" id="stop"><i></i>Parar</button>
+	<time id="time" role="timer">0:00</time>
+	<span id="muted" title="O microfone foi desconectado" hidden><span data-icon="micOff"></span></span>
+	<button class="round" id="pause"></button>
+	<button class="round" id="restart" aria-label="Reiniciar" title="Reiniciar"><span data-icon="restart"></span></button>
+	<button class="round" id="discard" aria-label="Apagar gravação" title="Apagar gravação"><span data-icon="trash"></span></button>
+</div>
+<div id="ask" hidden>
+	<p id="question"></p>
+	<button class="pill" id="no">Voltar</button>
+	<button class="pill red" id="yes"></button>
+</div>
+<script src="icons.js"></script><script src="controls.js"></script>
+</body>
+</html>

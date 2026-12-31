@@ -1,0 +1,27 @@
+{
+	"name": "gravador",
+	"main": "src/worker.js",
+	// Um endereço só, para o login do Google ter um único redirecionamento.
+	"routes": [{ "pattern": "gravador.seudominio.com", "custom_domain": true }],
+	"workers_dev": false,
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "public",
+		"binding": "ASSETS",
+		"run_worker_first": ["/", "/login", "/conectar", "/api/*", "/auth/*", "/v/*", "/stream/*", "/thumb/*", "/_release/*"]
+	},
+	// Sem "id": o wrangler cria o KV no primeiro deploy.
+	"kv_namespaces": [{ "binding": "KV" }],
+	// Transcrição (Whisper) na própria conta, dentro da cota gratuita diária.
+	"ai": { "binding": "AI" },
+	// Banco SQLite do app (Durable Object).
+	"durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+	// Pedidos por minuto, contados em cada ponto da Cloudflare, sem custo extra.
+	"ratelimits": [
+		{ "name": "LIMIT_VISITOR", "namespace_id": "7301", "simple": { "limit": 300, "period": 60 } },
+		{ "name": "LIMIT_LOGIN", "namespace_id": "7302", "simple": { "limit": 20, "period": 60 } },
+		{ "name": "LIMIT_PERSON", "namespace_id": "7303", "simple": { "limit": 240, "period": 60 } }
+	],
+	"vars": { "OWNER_EMAIL": "voce@gmail.com" }
+}

@@ -1,0 +1,3 @@
+html, body { background: transparent; }
+video { position: fixed; inset: 0; width: 100vw; height: 100vh; border-radius: 50%; border: 3px solid var(--text); object-fit: cover; background: var(--surface); transform: scaleX(-1); cursor: grab; }
+video:active { cursor: grabbing; }

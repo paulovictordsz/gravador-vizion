@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<title>Gravador</title>
+	<link rel="stylesheet" href="base.css">
+	<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<header>
+	<button class="round" id="back" aria-label="Voltar" hidden><span data-icon="back"></span></button>
+	<svg class="mark" viewBox="0 0 45 34" aria-hidden="true"><path d="M34.300 0 22.200 30.600 10.100 0H0l14 34h16.400L44.400 0z"/></svg>
+	<h1 id="title">Gravador</h1>
+	<button class="pill small" id="update" hidden></button>
+	<button class="round" id="library" aria-label="Abrir a biblioteca" title="Biblioteca"><span data-icon="library"></span></button>
+	<button class="round" id="gear" aria-label="Configurações" title="Configurações"><span data-icon="gear"></span></button>
+	<button class="round" id="close" aria-label="Fechar" title="Fechar"><span data-icon="close"></span></button>
+</header>
+
+<div class="notice" id="notice" role="status" hidden>
+	<p id="noticeText"></p>
+	<button class="pill small" id="noticeAction" hidden></button>
+	<button class="round tiny" id="noticeClose" aria-label="Dispensar aviso"><span data-icon="close"></span></button>
+</div>
+
+<main id="connect" hidden>
+	<div class="hero">
+		<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><path d="M27 37h15.500L60 83l17.500-46H93L72 90H48z"/></svg>
+		<h2>Conecte a sua conta</h2>
+		<p id="connectText">O navegador abre para você entrar, e o app conecta sozinho. Os vídeos ficam no seu Google Drive.</p>
+	</div>
+	<button class="pill lime big" id="connectButton">Entrar com o Google</button>
+</main>
+
+<main id="offer" hidden>
+	<div class="hero">
+		<h2>Trocar de conta?</h2>
+		<p id="offerText"></p>
+	</div>
+	<div class="pair"><button class="pill big" id="offerNo">Manter a atual</button><button class="pill lime big" id="offerYes">Trocar</button></div>
+</main>
+
+<main id="home" hidden>
+	<div class="tabs" role="tablist" aria-label="O que gravar">
+		<button role="tab" id="tabScreen" aria-controls="sources"><span data-icon="screen"></span>Tela inteira</button>
+		<button role="tab" id="tabWindow" aria-controls="sources"><span data-icon="window"></span>Janela</button>
+	</div>
+	<div class="sources" id="sources" role="tabpanel" tabindex="-1"></div>
+	<div class="inputs">
+		<label class="input"><span class="round" id="micIcon"></span><select id="mic" aria-label="Microfone"></select></label>
+		<label class="input"><span class="round" id="cameraIcon"></span><select id="camera" aria-label="Câmera"></select></label>
+		<label class="input" id="soundRow"><span class="round" id="soundIcon"></span><span class="grow">Som do computador</span><input type="checkbox" class="switch" id="sound"></label>
+	</div>
+	<footer>
+		<button class="pill lime big" id="record"><i class="dot"></i>Gravar</button>
+		<p class="hint" id="hint"></p>
+	</footer>
+</main>
+
+<main id="settings" hidden>
+	<div class="scroll">
+		<h2>Conta</h2>
+		<div class="group">
+			<div class="row"><div><strong id="accountName"></strong><small id="accountText"></small></div><button class="pill small" id="accountButton"></button></div>
+		</div>
+		<h2>Ao gravar</h2>
+		<div class="group">
+			<label class="row"><strong>Microfone padrão</strong><select id="defaultMic"></select></label>
+			<label class="row"><strong>Contagem 3, 2, 1</strong><input type="checkbox" class="switch" data-pref="countdown"></label>
+			<label class="row"><strong>Abrir o vídeo ao terminar</strong><input type="checkbox" class="switch" data-pref="openBrowser"></label>
+			<div class="row"><div><strong>Atalho para gravar e parar</strong><small id="shortcutText">Clique e aperte a combinação nova.</small></div><button class="pill small" id="shortcut"></button></div>
+		</div>
+		<h2>Aplicativo</h2>
+		<div class="group">
+			<label class="row"><strong>Iniciar com o Windows</strong><input type="checkbox" class="switch" id="autostart"></label>
+			<div class="row"><div><strong id="versionName"></strong><small id="versionText"></small></div><button class="pill lime small" id="versionButton">Atualizar</button></div>
+		</div>
+	</div>
+</main>
+<script src="icons.js"></script>
+<script src="launcher.js"></script>
+</body>
+</html>

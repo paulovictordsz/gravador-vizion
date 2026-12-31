@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Gravador, o gravador de tela do Studio Vizion</title>
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Gravador">
+	<meta property="og:locale" content="pt_BR">
+	<meta property="og:title" content="Gravador, o gravador de tela do Studio Vizion">
+	<meta property="og:description" content="Grave a sua tela e envie o link na hora. De graça!">
+	<meta property="og:url" content="https://capture.studiovizion.com/">
+	<meta property="og:image" content="https://capture.studiovizion.com/compartilhar.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Grave a sua tela e envie o link na hora. De graça! Abaixo, a Terra vista do espaço.">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="description" content="Grave a sua tela e envie o link na hora. De graça. O vídeo sobe para o seu Google Drive enquanto você grava e o link é copiado assim que você para.">
+	<meta name="theme-color" content="#0b0c09">
+	<link rel="icon" type="image/png" href="/icon.png">
+	<link rel="stylesheet" href="/landing.css">
+	<script src="/landing.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+	<a class="brand" href="#topo" aria-label="Studio Vizion Gravador, início da página">
+		<img src="/logo.svg" alt="" width="104" height="18">
+		<span class="product">Gravador</span>
+	</a>
+	<nav aria-label="Principal">
+		<a class="navlink" href="/download">Baixar o app</a>
+		<a class="btn btn-small btn-lime" href="/login">Entrar</a>
+	</nav>
+</header>
+
+<main>
+	<!-- Abertura: a Terra vista da órbita gira para cima e mostra o olho do logo -->
+	<section class="hero" id="topo" aria-labelledby="titulo">
+		<div class="stage">
+			<canvas class="globe" aria-hidden="true" data-lon="-58" data-lat="-13"></canvas>
+
+			<div class="opening">
+				<h1 id="titulo"><span>Grave a sua tela e</span> <span>envie o link na hora.</span> <span class="free">De graça!</span></h1>
+				<div class="opening-row">
+					<div class="actions">
+						<a class="btn btn-lime" href="/login">Entrar</a>
+						<a class="btn btn-line" href="/download">Baixar o app</a>
+					</div>
+					<p class="lede">O vídeo sobe enquanto você grava. Quando você para, o link já está copiado.</p>
+				</div>
+			</div>
+
+			<div class="lockup">
+				<svg class="mark" viewBox="0 0 196 34" role="img" aria-label="Vizion">
+					<path class="letter" d="M34.2936 0.00371742L22.161 30.6325L10.1142 0.00371742H0L13.9756 34.0037H30.4322L44.4078 0.00371742H34.2936Z"/>
+					<path class="letter" d="M46.9933 0.00371742V34.0037H56.186V0.00371742H46.9933Z"/>
+					<path class="letter" d="M74.3065 25.9324L98.9821 8.11144L98.9485 0.00371742H58.7565V8.07503H84.6894L58.7565 25.9324V34.0037H98.9821L98.9485 25.9324H74.3103H74.3065Z"/>
+					<path class="letter" d="M110.764 6.76076V0.00371742H101.571V34.0037H110.764V27.2103C110.57 26.97 110.376 26.7261 110.197 26.4676C108.089 23.5623 107.026 20.3841 107.026 16.9764C107.026 13.5688 108.089 10.3905 110.197 7.50345C110.372 7.24496 110.57 7.00104 110.764 6.76076Z"/>
+					<path class="letter" d="M186.488 0.00371742V31.0839L173.151 0.00371742H156.146V6.22558C156.5 6.64062 156.817 7.05565 157.138 7.50345C159.194 10.3905 160.22 13.587 160.22 16.9764C160.22 20.3659 159.194 23.5623 157.138 26.4494C156.821 26.8972 156.5 27.3122 156.146 27.7272V34.0001H165.338V3.35675L178.657 34.0037H195.681V0.00371742H186.488Z"/>
+					<path class="eye" fill-rule="evenodd" d="M156.146 9.18179C156.004 8.95607 155.843 8.71579 155.687 8.49006C153.844 5.87972 151.348 3.80455 148.21 2.28276C145.076 0.760972 141.64 7.62939e-05 137.917 7.62939e-05H129.381C125.803 7.62939e-05 122.419 0.760972 119.248 2.29732C116.058 3.83732 113.525 5.90885 111.63 8.50463C111.312 8.93786 111.029 9.38566 110.76 9.8371C109.451 12.0506 108.794 14.4534 108.794 16.9764C108.794 19.4994 109.451 21.9022 110.76 24.1339C111.025 24.5817 111.309 25.0332 111.63 25.4664C113.525 28.0767 116.058 30.1519 119.211 31.6883C122.363 33.2283 125.766 34.0037 129.377 34.0037H137.913C141.633 34.0037 145.069 33.2246 148.206 31.6883C151.34 30.1483 153.84 28.0767 155.683 25.4664C155.843 25.2407 156 25.0004 156.142 24.7747C157.683 22.3536 158.444 19.7615 158.444 16.9801C158.444 14.1986 157.683 11.6028 156.142 9.18543L156.146 9.18179ZM141.301 22.6631C140.502 24.5817 139.405 26.1545 138.006 27.4178C136.607 28.6629 135.067 29.2854 133.384 29.2854C131.701 29.2854 130.194 28.6447 128.814 27.385C127.433 26.1217 126.351 24.5344 125.553 22.6158C124.755 20.7154 124.348 18.8295 124.348 16.9801C124.348 15.1306 124.755 13.2812 125.553 11.4499C126.351 9.61867 127.43 8.11508 128.814 6.93915C130.194 5.74502 131.72 5.15887 133.384 5.15887C135.048 5.15887 136.607 5.74502 138.006 6.93915C139.405 8.11508 140.502 9.63687 141.301 11.4863C142.099 13.3358 142.506 15.1852 142.506 17.0347C142.506 18.8841 142.099 20.77 141.301 22.6704V22.6631Z"/>
+				</svg>
+				<p class="wordmark">Gravador</p>
+			</div>
+		</div>
+	</section>
+
+	<div id="conteudo">
+		<!-- 1. Gravar: a gravação e o envio andam juntos -->
+		<section class="scene tone-dark" data-scene="rec" aria-labelledby="s-gravar">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="s-gravar">Você grava. O vídeo já está subindo.</h2>
+					<p>No app do Mac, você grava a tela inteira, uma janela ou uma área, com microfone e bolha da câmera. O envio acontece durante a gravação. Assim que você para, o link é copiado.</p>
+				</div>
+				<div class="demo rec" aria-hidden="true">
+					<div class="screen">
+						<div class="win">
+							<div class="win-bar"><i></i><i></i><i></i></div>
+							<div class="win-body">
+								<div class="lines"><b></b><b></b><b></b><b></b></div>
+								<div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+							</div>
+						</div>
+						<div class="area"><span>Área</span></div>
+						<svg class="cursor" viewBox="0 0 16 20"><path d="M1 1v15l4.2-3.6 2.6 6 2.4-1-2.6-6H13z"/></svg>
+						<div class="cam">
+							<svg viewBox="0 0 64 64"><circle cx="32" cy="25" r="11"/><path d="M10 64c0-14 9.800-23 22-23s22 9 22 23z"/></svg>
+						</div>
+						<div class="recbar">
+							<span class="dot"></span>
+							<span class="time">1:24</span>
+							<span class="up"><i></i></span>
+							<span class="pct">Enviado</span>
+							<span class="stop">Parar</span>
+						</div>
+						<div class="toast"><svg viewBox="0 0 20 20"><path d="M8.500 11.500a3.500 3.500 0 0 0 5 0l3-3a3.500 3.500 0 0 0-5-5l-1 1M11.500 8.500a3.500 3.500 0 0 0-5 0l-3 3a3.500 3.500 0 0 0 5 5l1-1"/></svg>Link copiado</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 2. Assistir: página limpa, 1,75x -->
+		<section class="watch tone-lime" aria-labelledby="s-assistir">
+			<div class="wrap">
+				<div class="copy">
+					<h2 id="s-assistir">Quem recebe só assiste.</h2>
+					<p>A página do vídeo é limpa. Quem tem o link assiste, sem conta. O vídeo começa em 1,75x e a pessoa pode mudar.</p>
+				</div>
+				<div class="speed">
+					<p class="big" aria-hidden="true"><span class="num">1,75</span><span class="x">x</span></p>
+					<fieldset class="speeds">
+						<legend>Experimente mudar a velocidade</legend>
+						<label><input type="radio" name="vel" value="1"><span>1x</span></label>
+						<label><input type="radio" name="vel" value="1.25"><span>1,25x</span></label>
+						<label><input type="radio" name="vel" value="1.5"><span>1,5x</span></label>
+						<label><input type="radio" name="vel" value="1.75" checked><span>1,75x</span></label>
+						<label><input type="radio" name="vel" value="2"><span>2x</span></label>
+					</fieldset>
+					<div class="track" aria-hidden="true"><i></i></div>
+					<p class="calc" aria-live="polite">Em <span class="calc-speed">1,75x</span>, um vídeo de 10 minutos leva <strong class="calc-time">5 min 43 s</strong>.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- 3. Drive: Gravador / ano / mês -->
+		<section class="scene tone-paper" data-scene="drive" aria-labelledby="s-drive">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="s-drive">Os vídeos ficam no seu Google Drive.</h2>
+					<p>Cada gravação vai para a pasta Gravador, organizada por ano e mês. O Gravador só enxerga os arquivos que ele mesmo criou.</p>
+				</div>
+				<div class="demo drive" aria-hidden="true">
+					<div class="tree">
+						<div class="row root"><svg viewBox="0 0 24 24"><path d="M8.200 3h7.600l6.200 10.700-3.800 6.600H5.800L2 13.700z"/></svg>Meu Drive</div>
+						<div class="row other l1"><i></i></div>
+						<div class="row other l1"><i></i></div>
+						<div class="row other l1"><i></i><em>O Gravador não enxerga o resto.</em></div>
+						<div class="row l1" data-step><svg viewBox="0 0 24 24"><path d="M2 6.500A2.500 2.500 0 0 1 4.500 4h4.300l2.200 2.500h8.500A2.500 2.500 0 0 1 22 9v8.500a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500z"/></svg>Gravador</div>
+						<div class="row l2" data-step><svg viewBox="0 0 24 24"><path d="M2 6.500A2.500 2.500 0 0 1 4.500 4h4.300l2.200 2.500h8.500A2.500 2.500 0 0 1 22 9v8.500a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500z"/></svg><span class="d-year">2026</span></div>
+						<div class="row l3" data-step><svg viewBox="0 0 24 24"><path d="M2 6.500A2.500 2.500 0 0 1 4.500 4h4.300l2.200 2.500h8.500A2.500 2.500 0 0 1 22 9v8.500a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500z"/></svg><span class="d-month">12 - Dezembro</span></div>
+						<div class="row l4 file" data-step><svg viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="3"/><path class="play" d="M10 9v6l5-3z"/></svg><span class="d-file">2026-12-22 14h30 - Seu vídeo</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 4. Chave: fala vira legenda e título -->
+		<section class="scene tone-dark" data-scene="key" aria-labelledby="s-chave">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="s-chave">Com a sua chave da Groq, a fala vira legenda e título.</h2>
+					<p>A transcrição, as legendas e o título automático usam a sua chave. Ela é opcional: sem chave, a gravação funciona igual, só sem esses recursos.</p>
+					<button type="button" class="switch" aria-pressed="true" hidden><span class="knob"></span><span class="switch-label">Com chave</span></button>
+				</div>
+				<div class="demo key" aria-hidden="true">
+					<p class="vtitle"><span class="typed">Como exportar o relatório do mês</span><span class="untitled">Sem título automático</span></p>
+					<div class="player">
+						<div class="wave"></div>
+						<p class="caption"><span>Oi,</span> <span>pessoal.</span> <span>Hoje</span> <span>eu</span> <span>vou</span> <span>mostrar</span> <span>como</span> <span>exportar</span> <span>o</span> <span>relatório</span> <span>do</span> <span>mês.</span></p>
+						<p class="nocaption">Sem legendas</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 5. Onde funciona e como começar -->
+		<section class="info tone-dark" aria-labelledby="s-onde">
+			<div class="wrap">
+				<h2 id="s-onde">Funciona no Mac, no Windows e no navegador.</h2>
+				<div class="table">
+					<div class="tr">
+						<h3>Mac</h3>
+						<p>Há um app para Mac. Ele pede o macOS 15.2 ou mais novo.</p>
+						<a class="arrow" href="/download">Baixar o app</a>
+					</div>
+					<div class="tr">
+						<h3>Windows</h3>
+						<p>Há um app para Windows 10 e 11, em computadores de 64 bits.</p>
+						<a class="arrow" href="/download">Baixar o app</a>
+					</div>
+					<div class="tr">
+						<h3>Outros sistemas</h3>
+						<p>Você grava pelo navegador, depois de entrar.</p>
+						<a class="arrow" href="/login">Entrar</a>
+					</div>
+				</div>
+				<h2 class="second" id="s-comecar">Para começar, três passos.</h2>
+				<ol class="steps">
+					<li><h3>Entre com a sua conta Google.</h3></li>
+					<li><h3>Conecte o seu Google Drive.</h3></li>
+					<li><h3>Se quiser, cole a sua chave da Groq.</h3></li>
+				</ol>
+				<p class="fine">O acesso pode depender de liberação do Studio Vizion.</p>
+			</div>
+		</section>
+
+		<!-- Fechamento: o olho em escala enorme, com a chamada dentro da pupila -->
+		<section class="closing" aria-labelledby="s-fim">
+			<svg class="bigeye" viewBox="108.794 0 49.650 34.004" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+				<path d="M156.146 9.18179C156.004 8.95607 155.843 8.71579 155.687 8.49006C153.844 5.87972 151.348 3.80455 148.21 2.28276C145.076 0.760972 141.64 7.62939e-05 137.917 7.62939e-05H129.381C125.803 7.62939e-05 122.419 0.760972 119.248 2.29732C116.058 3.83732 113.525 5.90885 111.63 8.50463C111.312 8.93786 111.029 9.38566 110.76 9.8371C109.451 12.0506 108.794 14.4534 108.794 16.9764C108.794 19.4994 109.451 21.9022 110.76 24.1339C111.025 24.5817 111.309 25.0332 111.63 25.4664C113.525 28.0767 116.058 30.1519 119.211 31.6883C122.363 33.2283 125.766 34.0037 129.377 34.0037H137.913C141.633 34.0037 145.069 33.2246 148.206 31.6883C151.34 30.1483 153.84 28.0767 155.683 25.4664C155.843 25.2407 156 25.0004 156.142 24.7747C157.683 22.3536 158.444 19.7615 158.444 16.9801C158.444 14.1986 157.683 11.6028 156.142 9.18543L156.146 9.18179Z"/>
+				<path class="pupil" d="M141.301 22.6631C140.502 24.5817 139.405 26.1545 138.006 27.4178C136.607 28.6629 135.067 29.2854 133.384 29.2854C131.701 29.2854 130.194 28.6447 128.814 27.385C127.433 26.1217 126.351 24.5344 125.553 22.6158C124.755 20.7154 124.348 18.8295 124.348 16.9801C124.348 15.1306 124.755 13.2812 125.553 11.4499C126.351 9.61867 127.43 8.11508 128.814 6.93915C130.194 5.74502 131.72 5.15887 133.384 5.15887C135.048 5.15887 136.607 5.74502 138.006 6.93915C139.405 8.11508 140.502 9.63687 141.301 11.4863C142.099 13.3358 142.506 15.1852 142.506 17.0347C142.506 18.8841 142.099 20.77 141.301 22.6704V22.6631Z"/>
+			</svg>
+			<div class="closing-copy">
+				<h2 id="s-fim">Grave a sua tela agora.</h2>
+				<div class="actions">
+					<a class="btn btn-lime" href="/login">Entrar</a>
+					<a class="btn btn-line" href="/download">Baixar o app</a>
+				</div>
+			</div>
+		</section>
+	</div>
+</main>
+
+<footer class="foot">
+	<a class="brand" href="#topo" aria-label="Studio Vizion Gravador, voltar ao início">
+		<img src="/logo.svg" alt="" width="104" height="18">
+		<span class="product">Gravador</span>
+	</a>
+	<p>Um produto do <a href="https://studiovizion.com">Studio Vizion</a>.</p>
+	<a href="/privacidade">Privacidade</a>
+	<p class="credit">Imagens da Terra: NASA</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+	"name": "Gravador Vizion",
+	"short_name": "Gravador",
+	"lang": "pt-BR",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#0b0c09",
+	"theme_color": "#0b0c09",
+	"icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }]
+}

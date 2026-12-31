@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#0b0c09">
+	<link rel="icon" type="image/png" href="/icon.png">
+	<title>Baixar | Gravador Vizion</title>
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Gravador">
+	<meta property="og:locale" content="pt_BR">
+	<meta property="og:title" content="Baixar o Gravador">
+	<meta property="og:description" content="App para Mac e para Windows. Em outros sistemas, grave pelo navegador.">
+	<meta property="og:url" content="https://capture.studiovizion.com/download">
+	<meta property="og:image" content="https://capture.studiovizion.com/compartilhar.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Grave a sua tela e envie o link na hora. De graça! Abaixo, a Terra vista do espaço.">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="description" content="Baixe o Gravador para Mac ou para Windows. Em outros sistemas, grave pelo navegador.">
+	<link rel="stylesheet" href="/download.css">
+	<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="page">
+	<header class="top">
+		<a class="brand" href="/landing"><img src="/logo.svg" width="104" height="18" alt="Studio Vizion"><span>Gravador</span></a>
+		<a class="btn btn-small btn-lime" id="enter" href="/login">Entrar</a>
+	</header>
+
+	<main id="conteudo">
+		<div class="intro" id="intro">
+			<h1>Baixe o Gravador.</h1>
+			<p class="lede">App para Mac e para Windows. Em outros sistemas, grave pelo navegador.</p>
+			<div class="phone" id="phone" hidden>
+				<p>O Gravador roda no computador. Copie o link e abra esta página no seu Mac ou PC.</p>
+				<button class="btn btn-lime" id="copy" type="button">Copiar link</button>
+				<p class="copied" id="copied" role="status"></p>
+			</div>
+		</div>
+
+		<div class="eye" id="eye" aria-hidden="true">
+			<svg class="eye-svg" viewBox="108.794 0 49.650 34.004">
+				<path class="sclera" fill="#f5f5f5" d="M156.146 9.18179C156.004 8.95607 155.843 8.71579 155.687 8.49006C153.844 5.87972 151.348 3.80455 148.21 2.28276C145.076 0.760972 141.64 7.62939e-05 137.917 7.62939e-05H129.381C125.803 7.62939e-05 122.419 0.760972 119.248 2.29732C116.058 3.83732 113.525 5.90885 111.63 8.50463C111.312 8.93786 111.029 9.38566 110.76 9.8371C109.451 12.0506 108.794 14.4534 108.794 16.9764C108.794 19.4994 109.451 21.9022 110.76 24.1339C111.025 24.5817 111.309 25.0332 111.63 25.4664C113.525 28.0767 116.058 30.1519 119.211 31.6883C122.363 33.2283 125.766 34.0037 129.377 34.0037H137.913C141.633 34.0037 145.069 33.2246 148.206 31.6883C151.34 30.1483 153.84 28.0767 155.683 25.4664C155.843 25.2407 156 25.0004 156.142 24.7747C157.683 22.3536 158.444 19.7615 158.444 16.9801C158.444 14.1986 157.683 11.6028 156.142 9.18543L156.146 9.18179Z"/>
+				<g class="gaze">
+					<ellipse class="iris" cx="133.4" cy="17.2" rx="9.08" ry="12.06" fill="#d6ff91"/>
+					<ellipse class="pupil" cx="133.4" cy="17.2" rx="9.08" ry="12.06" fill="#0b0c09"/>
+				</g>
+			</svg>
+			<canvas></canvas>
+		</div>
+
+		<div class="choose" id="choose">
+			<p class="notice" id="notice" role="status" hidden></p>
+			<ul class="systems" id="systems">
+				<li class="sys" id="mac" data-os="mac">
+					<div class="sys-text">
+						<h2>Mac <span class="tag" data-tag hidden></span></h2>
+						<p id="macNote">macOS 15.2 ou mais novo, com chip Apple ou Intel.</p>
+					</div>
+					<div class="sys-act">
+						<a class="btn btn-line" id="macButton" href="/auth/login?next=download">Entrar para baixar</a>
+						<a class="how" href="#passos-mac" data-steps="mac">Como instalar</a>
+					</div>
+				</li>
+				<li class="sys" id="win" data-os="win">
+					<div class="sys-text">
+						<h2>Windows <span class="tag" data-tag hidden></span></h2>
+						<p id="winNote">Windows 10 ou 11, 64 bits.</p>
+					</div>
+					<div class="sys-act">
+						<a class="btn btn-line" id="winButton" href="/auth/login?next=download">Entrar para baixar</a>
+						<a class="how" href="#passos-win" data-steps="win">Como instalar</a>
+					</div>
+				</li>
+			</ul>
+			<p class="other" id="other">Linux ou outro sistema? <a id="browser" href="/login">Grave pelo navegador</a>, sem instalar nada.</p>
+		</div>
+
+		<section class="steps" id="passos-mac" data-os="mac" aria-labelledby="macSteps">
+			<h2 id="macSteps" tabindex="-1" data-how="Como instalar no Mac" data-got="O download começou.">Como instalar no Mac</h2>
+			<p class="steps-lede" data-got="O arquivo é o Gravador.zip. Enquanto ele baixa, veja os passos."></p>
+			<ol>
+				<li>Abra o Gravador.zip para descompactar.</li>
+				<li>Abra o Gravador. Pode ser direto da pasta Downloads: ele se move para Aplicativos e reabre sozinho.</li>
+				<li>O app não é notarizado pela Apple, então na primeira vez o macOS pode bloquear. Se isso acontecer, vá em Ajustes do Sistema &gt; Privacidade e Segurança e clique em Abrir Mesmo Assim. É só uma vez.</li>
+				<li>Para ligar o app à sua conta, clique em Conectar app na sua biblioteca.</li>
+			</ol>
+			<p class="steps-foot"><a class="btn btn-line btn-small" href="/download" data-back>Voltar</a><a class="again" href="/api/release/Gravador.zip" download hidden>Não começou? Baixar de novo</a></p>
+		</section>
+
+		<section class="steps" id="passos-win" data-os="win" aria-labelledby="winSteps">
+			<h2 id="winSteps" tabindex="-1" data-how="Como instalar no Windows" data-got="O download começou.">Como instalar no Windows</h2>
+			<p class="steps-lede" data-got="O arquivo é o Gravador-Setup.exe. Enquanto ele baixa, veja os passos."></p>
+			<ol>
+				<li>Abra o Gravador-Setup.exe que foi baixado.</li>
+				<li>O instalador não tem certificado pago, então o SmartScreen pode mostrar “O Windows protegeu o computador”. Se isso acontecer, clique em Mais informações e depois em Executar assim mesmo.</li>
+				<li>A instalação é automática e o Gravador abre no fim. Clique em Entrar com o Google: o navegador abre e o app conecta sozinho.</li>
+			</ol>
+			<p class="steps-foot"><a class="btn btn-line btn-small" href="/download" data-back>Voltar</a><a class="again" href="/api/release/Gravador-Setup.exe" download hidden>Não começou? Baixar de novo</a></p>
+		</section>
+	</main>
+
+	<footer class="foot">
+		<a href="/landing">Conhecer o Gravador</a>
+		<a href="/privacidade">Privacidade</a>
+		<span>Um produto do <a href="https://studiovizion.com">Studio Vizion</a>.</span>
+	</footer>
+</div>
+<script src="/download-fundo.js"></script>
+<script src="/download.js"></script>
+</body>
+</html>
