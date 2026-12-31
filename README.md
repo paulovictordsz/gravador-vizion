@@ -20,10 +20,34 @@
 - **Link na hora.** O app envia o vídeo enquanto você grava. Quando você para, o link já está copiado.
 - **Seu Drive, seus vídeos.** Cada pessoa usa o próprio Google Drive. O acesso é só aos arquivos que o Gravador criou.
 - **Transcrição e legendas.** Com Whisper, pela Cloudflare ou pela chave da Groq de cada pessoa. O título pode sair da própria fala.
-- **Mac, Windows e navegador.** App nativo em Swift no Mac, Electron no Windows, e gravação direto pelo site.
+- **No Mac, no Windows e no navegador.** Apps para os dois sistemas, ou gravação direto pelo site.
 - **Quem recebe só assiste.** Sem conta e sem instalar nada.
 
-## Por dentro
+## Onde gravar
+
+### Mac
+
+App nativo em Swift, que fica na barra de menu. Grave a tela, uma janela ou só uma área, com a câmera em uma bolha e um fundo opcional. Quando você para, um cartão aparece no canto com o link.
+
+![App para Mac: barra de gravação, controles com o tempo e cartão para copiar o link](docs/imagens/mac.jpg)
+
+`⌥⇧R` grava e para. `⌥⇧P` pausa.
+
+### Windows
+
+Grave a tela inteira ou uma janela, com microfone, câmera e som do computador.
+
+![App para Windows: escolha de janela, tela inteira e configurações](docs/imagens/windows.jpg)
+
+`Alt+Shift+R` grava e para. `Alt+Shift+P` pausa.
+
+### Navegador
+
+Entre no site, escolha o que gravar e pronto. Funciona melhor no Chrome e no Edge.
+
+![Tela de gravação do site, com microfone e câmera](docs/imagens/gravar.jpg)
+
+## Depois de gravar
 
 ### Biblioteca
 
@@ -36,16 +60,6 @@ Vídeos com miniatura, busca e pastas. O mais recente fica em destaque.
 O vídeo começa em 1,75×. Clique em uma frase da transcrição para ir até aquele ponto.
 
 ![Página do vídeo com o player e a transcrição ao lado](docs/imagens/player.jpg)
-
-### App para Windows
-
-Tela inteira ou janela, com microfone, câmera e som do computador.
-
-![App para Windows: escolha de janela, tela inteira e configurações](docs/imagens/windows.jpg)
-
-### Gravar pelo navegador
-
-![Tela de gravação do site, com microfone e câmera](docs/imagens/gravar.jpg)
 
 <sub>As contas, os vídeos e as miniaturas das imagens são fictícios.</sub>
 
