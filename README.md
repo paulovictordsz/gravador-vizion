@@ -151,3 +151,7 @@ Trocar o `SESSION_SECRET` obriga todos a entrar e conectar o Drive de novo.
 ## Créditos
 
 Imagens da Terra: NASA.
+
+## Licença
+
+[MIT](LICENSE).
